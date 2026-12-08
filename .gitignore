@@ -11,3 +11,6 @@ Thumbs.db
 node_modules/
 .cache/
 dist/
+
+## car.sahli.com secrets
+car/api/config.php

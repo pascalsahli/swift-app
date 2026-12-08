@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Car">
+  <meta name="theme-color" content="#0b0d10">
+  <title>Car – Kontrollschild</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Car</h1>
+    <p class="sub">Kontrollschild fotografieren → Halter → anrufen</p>
+  </header>
+
+  <main>
+    <!-- Schritt 1: Foto -->
+    <section class="card" id="step-photo">
+      <h2><span class="num">1</span> Foto</h2>
+      <label class="btn primary big" for="camera">📷 Schild fotografieren</label>
+      <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+      <canvas id="preview" hidden></canvas>
+      <p id="ocr-status" class="muted"></p>
+    </section>
+
+    <!-- Schritt 2: Schild -->
+    <section class="card" id="step-plate">
+      <h2><span class="num">2</span> Kontrollschild</h2>
+      <div class="plate">
+        <select id="canton" aria-label="Kanton"></select>
+        <input id="number" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456" aria-label="Nummer">
+      </div>
+      <p id="canton-info" class="muted"></p>
+      <a id="lookup" class="btn primary" href="#" target="_blank" rel="noopener">Halter beim Kanton abfragen ↗</a>
+      <p class="hint">Die offizielle Abfrage (meist ca. CHF 1, Registrierung nötig) machst du auf der Seite des Kantons. Halter können ihre Daten sperren lassen.</p>
+    </section>
+
+    <!-- Schritt 3: Telefonnummer -->
+    <section class="card" id="step-phone">
+      <h2><span class="num">3</span> Telefonnummer suchen</h2>
+      <input id="who" placeholder="Name, z.B. Muster Hans" autocomplete="off">
+      <input id="where" placeholder="Ort oder PLZ (optional)" autocomplete="off">
+      <button id="search" class="btn primary">Suchen</button>
+      <p id="search-status" class="muted"></p>
+      <ul id="results"></ul>
+    </section>
+  </main>
+
+  <script src="vendor/tesseract/tesseract.min.js" defer></script>
+  <script src="cantons.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
