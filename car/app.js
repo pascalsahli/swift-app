@@ -119,34 +119,4 @@
     e.target.value = '';
   });
 
-  // --- Telefonsuche ------------------------------------------------------
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  async function search() {
-    const who = $('who').value.trim();
-    const where = $('where').value.trim();
-    const status = $('search-status');
-    const list = $('results');
-    list.innerHTML = '';
-    if (!who) { status.textContent = 'Bitte einen Namen eingeben.'; return; }
-    status.textContent = 'Suche…';
-    try {
-      const r = await fetch(`api/tel.php?was=${encodeURIComponent(who)}&wo=${encodeURIComponent(where)}`);
-      const json = await r.json();
-      if (!r.ok) throw new Error(json.error || r.statusText);
-      if (!json.results.length) { status.textContent = 'Keine Einträge gefunden.'; return; }
-      status.textContent = `${json.results.length} Treffer`;
-      list.innerHTML = json.results.map((x) => `
-        <li>
-          <div class="who">${esc(x.name)}</div>
-          <div class="muted">${esc(x.address)}</div>
-          ${x.phone ? `<a class="btn call" href="tel:${esc(x.phone.replace(/[^\d+]/g, ''))}">📞 ${esc(x.phone)}</a>` : '<span class="muted">keine Nummer</span>'}
-        </li>`).join('');
-    } catch (err) {
-      console.error(err);
-      status.textContent = 'Fehler: ' + err.message;
-    }
-  }
-  $('search').addEventListener('click', search);
-  ['who', 'where'].forEach((id) => $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') search(); }));
 })();

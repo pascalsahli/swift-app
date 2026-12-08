@@ -16,7 +16,7 @@
 <body>
   <header>
     <h1>Car</h1>
-    <p class="sub">Kontrollschild fotografieren → Halter → anrufen</p>
+    <p class="sub">Kontrollschild fotografieren → Halter abfragen</p>
   </header>
 
   <main>
@@ -41,15 +41,6 @@
       <p class="hint">Die offizielle Abfrage (meist ca. CHF 1, Registrierung nötig) machst du auf der Seite des Kantons. Halter können ihre Daten sperren lassen.</p>
     </section>
 
-    <!-- Schritt 3: Telefonnummer -->
-    <section class="card" id="step-phone">
-      <h2><span class="num">3</span> Telefonnummer suchen</h2>
-      <input id="who" placeholder="Name, z.B. Muster Hans" autocomplete="off">
-      <input id="where" placeholder="Ort oder PLZ (optional)" autocomplete="off">
-      <button id="search" class="btn primary">Suchen</button>
-      <p id="search-status" class="muted"></p>
-      <ul id="results"></ul>
-    </section>
   </main>
 
   <script src="vendor/tesseract/tesseract.min.js" defer></script>
